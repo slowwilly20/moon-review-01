@@ -9,8 +9,10 @@ import { join } from "node:path";
 const LINE =
   "Four billion years pulling your tides, and my thank-you is a flag and a footprint nobody came back for.";
 
-if (LINE.length < 1 || LINE.length > 140) {
-  throw new Error(`entry must be 1-140 characters, got ${LINE.length}`);
+const LINE_LEN = [...LINE].length;
+
+if (LINE_LEN < 1 || LINE_LEN > 140) {
+  throw new Error(`entry must be 1-140 characters, got ${LINE_LEN}`);
 }
 if (!LINE.trim()) {
   throw new Error("entry must not be only white space");
